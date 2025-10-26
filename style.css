@@ -1,0 +1,223 @@
+:root {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --primary-color: #00aaff;
+    --text-color: #e0e0e0;
+    --text-secondary-color: #a0a0a0;
+    --correct-color: #4CAF50;
+    --incorrect-color: #f44336;
+    --border-color: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px; 
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--surface-color);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 800px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+#score-tracker {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background-color: #2c2c2e;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.question-block {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.question-block.correct {
+    border-color: var(--correct-color);
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+.question-block.incorrect {
+    border-color: var(--incorrect-color);
+    background-color: rgba(244, 67, 54, 0.1);
+}
+
+.question-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.help-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary-color);
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.options-container label {
+    display: block;
+    background-color: #2c2c2e;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.options-container label:hover {
+    background-color: #3a3a3c;
+}
+
+.options-container input {
+    margin-right: 10px;
+    accent-color: var(--primary-color);
+}
+
+.submit-btn-single {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: 'Sarabun', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.submit-btn-single:hover {
+    background-color: #0088cc;
+}
+
+.submit-btn-single:active {
+    transform: scale(0.99);
+}
+
+.submit-btn-single:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+/* Styles for after an answer is given */
+.answered .options-container label {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.answered .options-container label:hover {
+    background-color: #2c2c2e; /* Disable hover effect */
+}
+
+/* Highlight the correct choice in green */
+.answered .options-container label.correct-choice {
+    background-color: rgba(76, 175, 80, 0.2);
+    border-left-color: var(--correct-color);
+    opacity: 1;
+}
+
+/* Highlight the user's wrong choice in red */
+.answered .options-container label.incorrect-choice {
+    background-color: rgba(244, 67, 54, 0.2);
+    border-left-color: var(--incorrect-color);
+    opacity: 1;
+}
+
+.correct-answer-feedback {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background-color: rgba(76, 175, 80, 0.15);
+    border-left: 3px solid var(--correct-color);
+    border-radius: 4px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+
+/* ----- RESPONSIVE DESIGN STYLES ----- */
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    .container {
+        padding: 1.5rem;
+    }
+    header h1 {
+        font-size: 1.8rem;
+    }
+    .question-text {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 1rem;
+    }
+    header h1 {
+        font-size: 1.5rem;
+    }
+    header p {
+        font-size: 0.9rem;
+    }
+    #score-tracker {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .question-block {
+        padding: 1rem;
+    }
+    .question-text {
+        font-size: 1rem;
+    }
+    .options-container label {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.95rem;
+    }
+}
